@@ -1,0 +1,366 @@
+/* ============================================================
+   NEXUA CONNECT — Design System
+   Philosophy: content-forward, minimal chrome, clear hierarchy
+   ============================================================ */
+
+:root {
+  --bg: #F4F2EE;
+  --surface: #FFFFFF;
+  --surface-2: #F9F7F4;
+  --ink: #1C1917;
+  --ink-soft: #78716C;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --danger: #DC2626;
+  --success: #16A34A;
+  --border: #E7E5E0;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --max-width: 680px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 0.45rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background 0.15s, opacity 0.15s;
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---- Navbar ---- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.5rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.navbar .logo {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.navbar .logo .tagline {
+  font-weight: 400;
+  color: var(--accent);
+  margin-left: 2px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-size: 0.9rem;
+}
+.nav-links a { color: var(--ink-soft); font-weight: 500; }
+.nav-links a:hover { color: var(--ink); text-decoration: none; }
+.nav-links span { color: var(--ink-soft); font-size: 0.85rem; }
+.nav-links button {
+  background: var(--ink);
+  color: white;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.8rem;
+}
+.nav-links button:hover { background: #374151; }
+
+/* ---- Page layout ---- */
+.feed-page,
+.explore-page,
+.profile-page,
+.auth-page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+/* ---- New post form ---- */
+.new-post-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+.new-post-form textarea {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: none;
+  min-height: 72px;
+  background: var(--surface-2);
+  color: var(--ink);
+  outline: none;
+}
+.new-post-form textarea:focus { border-color: var(--accent); }
+.new-post-form button {
+  background: var(--accent);
+  color: white;
+  white-space: nowrap;
+  align-self: flex-end;
+}
+.new-post-form button:hover { background: var(--accent-hover); }
+
+/* ---- Post card ---- */
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 0.875rem;
+  box-shadow: var(--shadow);
+}
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+  flex-wrap: wrap;
+}
+.post-header a {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+.post-header a:hover { color: var(--accent); text-decoration: none; }
+.post-date {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  margin-left: auto;
+}
+.post-content {
+  color: var(--ink);
+  line-height: 1.65;
+  margin-bottom: 0.85rem;
+  font-size: 0.95rem;
+}
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+.post-actions button {
+  background: none;
+  color: var(--ink-soft);
+  padding: 0.3rem 0.6rem;
+  font-size: 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+.post-actions button:hover {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--ink);
+}
+.post-actions button.liked {
+  color: #DC2626;
+  background: #FEF2F2;
+}
+
+/* ---- Comment section ---- */
+.comment-section {
+  margin-top: 0.875rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--border);
+}
+.comment {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.4rem 0.6rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+  align-items: baseline;
+}
+.comment:last-of-type { border-bottom: none; }
+.comment-author {
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.comment-content { color: var(--ink); }
+.comment-date {
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.comment-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.comment-form input {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  background: var(--surface-2);
+  outline: none;
+}
+.comment-form input:focus { border-color: var(--accent); }
+.comment-form button {
+  background: var(--accent);
+  color: white;
+}
+.comment-form button:hover { background: var(--accent-hover); }
+.no-comments {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  padding: 0.5rem 0;
+}
+
+/* ---- Profile page ---- */
+.profile-header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.avatar-placeholder {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.profile-info { flex: 1; }
+.profile-info h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.2rem; }
+.bio { color: var(--ink-soft); font-size: 0.875rem; margin-bottom: 0.5rem; }
+.profile-stats {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.profile-stats strong { color: var(--ink); }
+.follow-btn {
+  background: var(--accent);
+  color: white;
+  padding: 0.5rem 1.1rem;
+  font-weight: 600;
+}
+.follow-btn:hover { background: var(--accent-hover); }
+.unfollow-btn {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  padding: 0.5rem 1.1rem;
+  font-weight: 600;
+}
+.unfollow-btn:hover { background: var(--surface-2); }
+
+/* ---- Auth forms ---- */
+.auth-page { padding-top: 3rem; }
+.auth-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  max-width: 380px;
+  margin: 0 auto;
+  box-shadow: var(--shadow);
+}
+.auth-form h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1.25rem; }
+.auth-form input {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+  background: var(--surface-2);
+  outline: none;
+  color: var(--ink);
+}
+.auth-form input:focus { border-color: var(--accent); }
+.auth-form button {
+  width: 100%;
+  background: var(--accent);
+  color: white;
+  padding: 0.7rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+.auth-form button:hover { background: var(--accent-hover); }
+.auth-form .error {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: #FEF2F2;
+  border-radius: 6px;
+  border: 1px solid #FECACA;
+}
+.auth-form p {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-top: 1rem;
+}
+
+/* ---- Explore page follow button ---- */
+.explore-page h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1.25rem; }
+
+/* ---- Utility ---- */
+.status-message {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.status-message.error { color: var(--danger); }
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+  .navbar { padding: 0 1rem; }
+  .feed-page, .explore-page, .profile-page { padding: 1rem 0.75rem; }
+  .profile-header { flex-wrap: wrap; }
+  .comment { grid-template-columns: auto 1fr; }
+  .comment-date { grid-column: 2; }
+}
